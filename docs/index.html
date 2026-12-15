@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Market Return &amp; Expiry Claim to Company · Open MSME</title>
+<meta name="description" content="A free, single-binary register for FMCG distributors: log every market return with its batch and printed date, see which ones can be proved to the company, batch them into a claim inside that company's own window, print the gate pass and debit note, and track it to the credit note the company actually issues. Expired stock never re-enters saleable inventory.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Market Returns &amp; Claims <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">FMCG distribution · India and the Philippines</p>
+    <h1>Market returns, batch proof, and the claim to the company</h1>
+    <p class="lede">Returns pile up in the godown in loose cartons. Nobody writes the batch down. By the time a claim reaches the company the window has closed and half the value is written off, with nothing to argue with. This logs every return where it happens, says which ones can actually be proved, and keeps counting the days until a credit note arrives.</p>
+    <div class="who">
+      <span class="pill">Distributors, sub-stockists, super-stockists</span>
+      <span class="pill reg">CGST Act 2017 s. 34 · FSS Act 2006 · FDA (PH)</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>The problem, exactly</h2>
+    <p>A van goes out on the beat and comes back with eleven cartons. Six of them are expired, three are damaged, two are in-date stock a closed outlet sent back. They go in the corner of the godown. Three weeks later somebody sits down to make a claim on the company and finds: four cartons with no batch number written anywhere, two whose expiry dates nobody recorded, and one lot whose claim window shut eleven days ago. The claim goes in for what is left. A credit note arrives for part of it. The rest is never mentioned again by anybody, and it quietly becomes a write-off at the year end.</p>
+    <p>Every one of those losses has the same shape: <strong>something that was true at the outlet was not written down, and by the time it mattered it could not be reconstructed.</strong> This tool is a register that makes you write it down, and then will not let the rest go quiet.</p>
+
+    <h2>What it does</h2>
+
+    <p><strong>It logs the return where it happens.</strong> Company, outlet, beat, SKU, <em>batch</em>, the date printed on the pack and whether that date is a use-by/expiry or a best-before, the day it was collected, the reason the outlet gave, the condition of the stock, the quantity, your claim rate per unit and the tax rate off your own purchase invoice, and a note of where the photograph is kept. The photograph itself is never read, copied or stored.</p>
+
+    <p><strong>It says plainly what cannot be proved.</strong> A return with <strong>no batch recorded</strong> is marked <strong>UNPROVABLE</strong> and cannot go on a claim. The tool refuses it by name, with the sentence that explains it — <em>without the batch the company cannot match this carton to anything it despatched, which is how claim value gets written off</em> — rather than letting it ride onto a claim to be deducted later. The same goes for a return claimed on its expiry with no printed date recorded.</p>
+
+    <p><strong>It judges the window against the company's own policy, or admits it cannot.</strong> This is the part most spreadsheets get wrong, and it is why the tool ships nothing.</p>
+
+    <h3>The claim window is commercial policy, not law</h3>
+    <p>How long a principal gives a distributor to send stock back, and how long after that it will still honour a claim, is a term of the distributor agreement and the company's own returns circular. <strong>No statute in either market fixes it.</strong> It differs between companies, between divisions of the same company, between general trade and modern trade, and it is revised.</p>
+    <p>So this tool ships <strong>no window at all</strong>. A company added to the register starts at <em>not recorded</em>, and every deadline for it reads <em>no claim window recorded</em> rather than a date. You type the window in, you say what it is counted <em>from</em>, and you name the circular, clause or claims-desk note you read it in. That source is printed beside every deadline it produces and on every claim document.</p>
+    <p>The basis matters as much as the number, because <em>ninety days</em> on its own is meaningless. Ninety days from the date printed on the pack, from the day the van collected the stock, or from the end of that month are three different deadlines, and companies use all three. The tool holds four bases plus a positively-recorded <em>no window</em>, and prints the basis in words next to every date.</p>
+    <p>Until somebody ticks that the window was read in the company's own policy document, the window is <strong>unconfirmed</strong>: every deadline is marked, every document is stamped <strong>DRAFT — DO NOT SEND</strong>, and <strong>the claim cannot be lodged at all</strong>. An unverified figure is a blocking state, not a footnote.</p>
+
+    <p><strong>It will not let an absent answer read as a good one.</strong> A company with no window recorded produces <em>unknown</em>, never <em>in time</em>. A window counted from a printed date, on a pack with no printed date, produces <em>no deadline</em> and says so, rather than an encouraging one. A window that has <strong>closed</strong> is a loud verdict naming the deadline, the basis, the source and the number of days late — and the return <em>stays on the register as open value</em>, because you can still send it and argue it, and what you need is the number to argue about, not silence.</p>
+
+    <h3>Four states, not two</h3>
+    <p>The whole complaint behind this tool is value quietly written off, and that happens in the gap between <em>we sent a claim</em> and <em>we were paid</em>. So the register keeps four states and will not collapse them:</p>
+    <pre>logged                a return is on the register, on no claim yet
+claimed               a claim is with the company, nothing back yet
+credit-note received  the company issued a credit note, in full or in part
+rejected              the company refused the whole claim, with its reason</pre>
+    <p>A claim with nothing back is <strong>open</strong>. It is not settled and it is not refused — it is <em>unanswered</em>, and it keeps counting days, with the open value in an ageing table. A claim <strong>credited in part keeps its balance open</strong> and keeps ageing: a part credit is not a settlement. A part rejection with no credit on the balance leaves the claim <em>claimed</em>, not <em>rejected</em>, because half of it is still owed. An <strong>over-credit</strong> — the company crediting more than the claim came to — is flagged by name, never quietly absorbed.</p>
+
+    <h3>The one rule that is not a parameter</h3>
+    <p><strong>Expired stock never re-enters saleable inventory.</strong> That is a food-safety line, not an accounting one, and no claim deadline or month-end stock value changes it.</p>
+    <p>A return logged as expired — or logged as anything whose printed use-by has passed — is <strong>quarantined for destruction</strong>, and the state machine has <em>no transition</em> from quarantined back to saleable. Not by a later entry. Not by a correction. Not in any order of entries. The test suite checks that by enumerating every sequence of up to three further entries — corrections claiming the stock is fine, disposals, claims, settlements, fresh returns of the same batch — and asserting across a range of dates that no version of the record ever reads saleable. Damaged stock is treated the same way: damaged food is not saleable food.</p>
+    <p>The corollary is deliberate, and the tool says it in these words: if the original record was wrong, the correction is still recorded and still read, and <strong>the stock still stays quarantined</strong> — because putting goods back on sale is a decision made with the pack in hand and its printed date visible, in a stock register, not by amending a returns ledger after the fact.</p>
+    <p><em>Best before</em> is handled differently, on purpose. It is a quality date, not a safety one, so stock past it is <strong>held for your decision</strong> and said to be held. It is never quarantined on the date alone, and it is never silently treated as a use-by.</p>
+
+    <h3>An append-only register</h3>
+    <p>There is no edit path and no delete path, in the domain or over the API. A correction is a <strong>new entry</strong> that names the one it supersedes and gives a reason; the superseded entry stays in the file, readable for ever, marked superseded, and drops out of every total. The <strong>recording time</strong> is set by the tool and cannot be supplied by whoever is typing; the <strong>collection date</strong> is the operator's assertion. They are separate, labelled fields, and the gap between them is shown on every row — a ledger written up a fortnight late is weaker evidence than one written on the van, and you should be able to see which yours is. Dates in the future are refused, and so is back-dating beyond a sanity limit.</p>
+    <p><strong>No total is stored.</strong> Every figure — claimed, credited, refused, still open, days outstanding, value at risk — is replayed from the ledger at the moment it is asked for. Correct a line and the claim total moves with it, because there is no second copy of the truth to go stale.</p>
+
+    <h2>Worked example</h2>
+    <p><strong>Data &amp; settings → Load the worked example</strong> loads a small fictional distributor with two invented principals. Every name, code, circular and figure in it is made up and the source field says so. It shows the five situations that cost real money, including this one:</p>
+    <pre>R-0006  6 bottles, batch B2501, expiry 90 days away, logged DAMAGED
+        → quarantined
+
+R-0007  a correction of R-0006: "re-inspected on the dock, outer cartons
+        crushed, inner bottles intact and in date" — condition: saleable
+        → STILL QUARANTINED
+
+        "logged as damaged, leaking, swollen or infested; damaged food is
+         not saleable food (recorded on entry R-0006, which a later
+         correction replaced; a correction cannot return quarantined
+         stock to saleable)"</pre>
+    <p>And this one, on a claim credited in part:</p>
+    <pre>C-0001   DN/EX/014   Demo Foods Ltd (fictional)   lodged 12 days ago
+  R-0001  24 × DF-BISC-200  batch B2451  in-window, 62 days to spare    708.00
+  R-0003  12 × DF-SAUCE-500 batch B2390  WINDOW CLOSED, 98 days late  1,276.80
+                                                   total claimed      1,984.80
+  credit note DF/CN/EX/8891                              credited        708.00
+                                                        STILL OPEN     1,276.80
+
+PART-CREDITED AND STILL OPEN — a part credit is not a settlement: the
+balance stays open on this register until the company credits it or
+refuses it in writing.</pre>
+
+    <h2>Who it's for</h2>
+    <p>FMCG <strong>distributors, sub-stockists and super-stockists</strong> in India and the Philippines whose field team pulls near-expiry, damaged and saleable returns from retailers and has to recover the credit from the principal. The operations where the returns register is a notebook in the godown and the claim is a spreadsheet somebody rebuilds every month.</p>
+
+    <h2>GST credit notes — what this tool says, and what it refuses to say</h2>
+    <p><strong>Section 34 of the Central Goods and Services Tax Act, 2017</strong> is the provision that governs credit notes and debit notes in India. The tool names it, because it exists and it is the right reference. <strong>That is as far as the citation goes.</strong></p>
+    <p>The tool states <strong>no time limit</strong> for issuing a tax credit note, <strong>no form number</strong>, and <strong>no rate</strong>. There is a statutory outer limit on when a credit note may still carry a tax adjustment, it is tied to a return-filing date, and it has been amended; stating a version of it that was current when this was written and is not current when you read it would be worse than saying nothing. It is therefore a <strong>user-entered parameter</strong>, labelled <em>check current rules</em>, which starts unrecorded and is printed on your documents as your figure with your source.</p>
+    <p>What the tool does record is whether the company's credit note carried a <strong>tax adjustment</strong> or was a <strong>financial</strong> credit note without one — and it keeps the figures <em>exactly as the company stated them</em>, never recomputed from the claim. In the Philippines the equivalent paperwork for a sales return or allowance sits under the National Internal Revenue Code and the BIR's own issuances on credit memoranda, which are likewise not quoted here by number. Confirm both with your accountant.</p>
+
+    <h2>⚠ About the printed documents</h2>
+    <p><strong>The gate pass and the debit note this tool prints are this tool's own working layouts.</strong> They are not a prescribed form, they are not reproduced from any published format, circular or rule, and no authority has approved them. They live in exactly one file in the source — <code>internal/returns/layout.go</code> — so there is one place to change when you check them, and they carry that disclosure on their own face every time they are printed.</p>
+    <p>Before you use either for anything that matters, check it against what your principal's claims desk actually asks for (many insist on their own format or their own portal), and what your accountant says a debit note of yours must carry under the tax law that applies to you.</p>
+
+    <h2>Money</h2>
+    <p>Every amount is a whole number of <strong>minor units</strong> — paise in India, centavos in the Philippines — and never a binary float. The unit is part of the data model (every field is named <code>…Minor</code>), part of the interface, and a column in every export. A rate typed with a third decimal place is <em>refused</em>, not rounded away, because it means you have copied something the tool cannot hold exactly and you should know that now.</p>
+    <p>The rounding rule is stated once and tested: <code>tax = round_half_away_from_zero(taxable × rate_bp ÷ 10000)</code>, applied once per line, on the tax only. A line's taxable value is quantity × a rate per unit, which is exact; a claim total is the sum of its lines, which is exact. Nothing else in the tool divides. Half a minor unit rounds away from zero so that a credit and its exact reversal cancel — otherwise a claim and the credit note against it never agree to the paisa.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre># build it once, then run the binary anywhere
+go build -o market-return-expiry-claim-company .
+./market-return-expiry-claim-company
+
+# or run it straight from the source directory
+go run .
+
+# choose a different port or data file
+./market-return-expiry-claim-company -addr 127.0.0.1:8137 -data ~/returns.json
+
+# the checks
+gofmt -l .      # must print nothing
+go vet ./...
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+    <p>Start under <strong>Companies &amp; windows</strong>: add your principal and record its claim window from its own returns circular. Nothing can be logged until a company exists, and no claim can be lodged until its window is confirmed. That is on purpose.</p>
+    <pre># the source
+https://github.com/Sreenivas-Sadhu-Prabhakara/market-return-expiry-claim-company</pre>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat">
+        <h3>Unprovable, by name</h3>
+        <p>A return with no batch cannot go on a claim, and the refusal explains itself in the words a claims desk would use. The board puts those rows first, with the money they represent.</p>
+      </div>
+      <div class="feat">
+        <h3>The window, and its basis</h3>
+        <p>Four bases plus a positively-recorded "no window". The basis is printed in words beside every deadline, with the circular it was read from and whether anyone has confirmed it.</p>
+      </div>
+      <div class="feat">
+        <h3>Unknown is not "in time"</h3>
+        <p>A company whose policy nobody has looked up produces <em>unknown</em>. A pack with no printed date produces <em>no deadline</em>. Neither ever reads as an all-clear.</p>
+      </div>
+      <div class="feat">
+        <h3>Closed windows stay visible</h3>
+        <p>A late return keeps its value on the register, with the deadline, the basis and the days late. You can still claim it; the tool just refuses to call it money coming in.</p>
+      </div>
+      <div class="feat">
+        <h3>Ageing, by claim</h3>
+        <p>Open value in 0–30, 31–60, 61–90 and over-90 bands, counting from the day each claim was lodged. Over 60 days unanswered gets its own alert.</p>
+      </div>
+      <div class="feat">
+        <h3>Quarantine with no way out</h3>
+        <p>Expired or damaged stock is quarantined, terminally, and the godown gets the sentence that explains why a correction did not change it. Disposals are recorded against it.</p>
+      </div>
+      <div class="feat">
+        <h3>Corrections, not edits</h3>
+        <p>Every version of every record stays readable with its reason and its recording stamp. The claim total follows the live version; the original stays where it was.</p>
+      </div>
+      <div class="feat">
+        <h3>Documents that name their sources</h3>
+        <p>Debit note and gate pass, each naming the returns behind every figure, the window applied and where it was read — and disclosing that the layout is this tool's own.</p>
+      </div>
+      <div class="feat">
+        <h3>Three exports</h3>
+        <p>The return board, the claim register, and the whole ledger with superseded entries included and marked. That last one is the export that is evidence.</p>
+      </div>
+    </div>
+
+    <h2>Three companion tools, and where this one stops</h2>
+    <p>This tool is only about <strong>market returns and the expiry claim to the company</strong>. Three neighbouring jobs have their own tools, and it deliberately does not reimplement any of them:</p>
+    <pre>FIFO/FEFO Batch &amp; Expiry Inventory — your godown stock, by batch, picked FEFO
+  https://sreenivas-sadhu-prabhakara.github.io/fifo-fefo-batch-expiry-inventory/
+
+Batch Traceability &amp; Mock-Recall Register — one step back, one step forward
+  https://sreenivas-sadhu-prabhakara.github.io/batch-traceability-mock-recall-register/
+
+Scheme Settle — Trade Claim Tracker — slabs, QPS and the schemes you claim back
+  https://sreenivas-sadhu-prabhakara.github.io/scheme-settle-trade-claim-tracker/</pre>
+    <p>The split is the useful one. <em>Where is my stock and what do I pick first</em> is the inventory tool. <em>Which batches did this lot go into and who got them</em> is the traceability tool. <em>What does the company owe me on this scheme</em> is the scheme tool. <em>What came back, can I prove it, and have I been paid for it</em> is this one.</p>
+
+    <h2>Where your data lives</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, printed when the tool starts and shown in the interface. It holds your outlets, batch codes, quantities, rates, claim values, the companies you deal with, and the note of where each photograph is kept.</p>
+    <p>It is written with <strong>owner-only permissions</strong> — the account that runs the tool and the machine's administrator can read it, and nobody else can — and written <strong>atomically</strong>, to a temporary file in the same directory then renamed into place, so an interrupted write cannot corrupt what you already had. It is plain JSON and is not encrypted, so anyone with the disk, or with a copy of it in a synced folder, can read it too: keep it on local disk if that matters. Back it up by copying that one file. The README spells all of this out.</p>
+    <p><strong>No photograph is ever uploaded or stored.</strong> Each return holds a <em>reference</em> to where the photograph is kept: a path, or a sentence in your own words. The tool never opens it, never copies it and never sends it anywhere, and no export contains it or a path to it.</p>
+    <p>Nothing else leaves your machine. The interface is embedded in the binary, the tool binds to loopback, and it makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no analytics, no update check, no third-party script or font, and no connection to any company portal or government system. If the data file is corrupt the tool <strong>refuses to start</strong> rather than opening an empty register on top of it.</p>
+
+    <details class="assumptions">
+      <summary>Every figure this tool holds, and where it came from</summary>
+      <p><strong>The claim window: nothing shipped.</strong> Not a default, not a starting point, not a suggestion. A company starts at <em>not recorded</em>. See the section above for why.</p>
+      <p><strong>The settlement rate: nothing shipped.</strong> Whether a company credits at full invoice value, at a percentage, at the landed rate or net of a handling deduction is the agreement's business. The tool asks you for the rate per unit you are claiming and records the figures the company actually put on its credit note. It never derives one from the other.</p>
+      <p><strong>Tax rates: nothing shipped.</strong> Every rate comes off your own purchase invoice, per line.</p>
+      <p><strong>The credit-note time limit: nothing shipped,</strong> and the documents say so where the figure would be. It is yours to look up and enter.</p>
+      <p><strong>Sanity caps, which are not policy.</strong> A claim window is capped at ten years and an asserted event date cannot be back-dated more than 400 days; a line is capped at a million units at a hundred thousand per unit. These exist so a mistyped figure is refused at the form instead of overflowing an integer three screens later — the caps are chosen so the one multiplication in the tool that could overflow provably cannot, and a compile-time assertion keeps it that way.</p>
+      <p><strong>Rounding.</strong> Half a minor unit away from zero, once per line, on the tax only. This is the tool's own arithmetic convention and is <em>not</em> a statement about how any tax authority requires a tax amount to be rounded on an invoice or a credit note — check that with your accountant. The figures the company puts on the credit note it actually issues are recorded here exactly as the company stated them, never recomputed.</p>
+      <p><strong>The expiry rule.</strong> The one thing in the tool that is not editable. Food past its use-by or expiry date may not be sold; quarantine has no route back to saleable, in any sequence of entries.</p>
+    </details>
+
+    <div class="note">
+      <p><strong>This is a register and a chasing aid. It is not legal advice, it is not tax advice, and it is not a filing service.</strong> It submits nothing on your behalf, emails nobody, and is connected to no company portal and no government system. It prints paper for you to send yourself.</p>
+      <p>It knows only what you typed in. A return nobody logged cannot appear, and a batch typed wrongly stays wrong. An empty register is reported as <strong>empty</strong> — never as clear — because a board of no rows that reads as "nothing outstanding" is the most dangerous screen a tool like this could show.</p>
+      <p>A claim window shown as open is this tool's reading of a policy <em>you</em> recorded, against a source <em>you</em> named. The company's claims desk decides what it pays. Confirm the window, the rates and the paperwork with your principal and your accountant before you rely on anything here.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

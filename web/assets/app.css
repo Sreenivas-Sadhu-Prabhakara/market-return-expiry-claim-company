@@ -1,0 +1,120 @@
+/* Market Return & Expiry Claim to Company — the few components the shared kit
+   does not carry: the state chips, the quarantine banner, the window verdict
+   block and the claim detail. Everything is built from the kit's own tokens so
+   light and dark both work without a second set of colours. */
+
+.tabs { margin: 18px 0; }
+.panel { margin-bottom: 22px; }
+.panel h3.sub { margin: 26px 0 6px; font-size: .98rem; }
+.panel > p.hint, .panel p.hint { font-size: .85rem; color: var(--ink-3); max-width: 76ch; margin: 0 0 12px; }
+
+.flash { font-size: .88rem; border-radius: 8px; padding: 10px 14px; margin: 0 0 16px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.flash[data-level="bad"] { border-left: 3px solid var(--bad); color: var(--bad); }
+.flash[data-level="ok"] { border-left: 3px solid var(--ok); color: var(--ok); }
+
+.empty { font-size: .9rem; color: var(--ink-3); }
+.btn:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+.siteline { display: grid; grid-template-columns: 1fr 180px; gap: 14px; align-items: end; margin: 22px 0 0; }
+.siteline .field { margin: 0; }
+.row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+@media (max-width: 720px) { .row3, .row2, .siteline { grid-template-columns: 1fr; } }
+
+.field.check label { font-weight: 400; font-size: .85rem; color: var(--ink-2); display: flex; gap: 8px; align-items: flex-start; }
+.field.check input { margin-top: 3px; flex: none; }
+
+/* counts strip */
+.counts { display: flex; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.counts .c { flex: 1 1 150px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--surface-2); padding: 10px 12px; min-width: 0; }
+.counts .c .n { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.counts .c .l { font-size: .7rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: .04em; }
+.counts .c .s { font-size: .76rem; color: var(--ink-3); }
+.counts .c.red { border-left: 3px solid var(--bad); } .counts .c.red .n { color: var(--bad); }
+.counts .c.amber { border-left: 3px solid var(--warn); } .counts .c.amber .n { color: var(--warn); }
+.counts .c.green { border-left: 3px solid var(--ok); } .counts .c.green .n { color: var(--ok); }
+.counts .c.grey { border-left: 3px solid var(--line-2); }
+
+/* alerts */
+.alert { font-size: .88rem; border-radius: 8px; padding: 11px 14px; margin: 0 0 10px;
+  border: 1px solid var(--line); background: var(--surface-2); color: var(--ink-2); }
+.alert.bad { border-left: 3px solid var(--bad); }
+.alert.warn { border-left: 3px solid var(--warn); }
+.alert.info { border-left: 3px solid var(--line-2); }
+.alert strong { color: var(--ink); }
+
+/* state and disposition chips */
+.chip { display: inline-block; font-family: var(--mono); font-size: .68rem; padding: 3px 7px; border-radius: 999px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+.chip.bad { border-color: color-mix(in srgb, var(--bad) 45%, var(--line)); color: var(--bad); }
+.chip.warn { border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); color: var(--warn); }
+.chip.ok { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); color: var(--ok); }
+.chip.draft { border-color: var(--bad); color: var(--bad); font-weight: 700; letter-spacing: .08em; }
+
+/* This tool's tables carry more columns than the kit's default width allows, so
+   the page is a little wider here and the two widest tables scroll inside their
+   own wrapper rather than squeezing every cell to three characters. */
+:root { --maxw: 1180px; }
+
+.tablewrap { overflow-x: auto; }
+.board, #claims { min-width: 940px; }
+.board td, #claims td { vertical-align: top; white-space: nowrap; }
+.sub2 { display: block; font-size: .78rem; color: var(--ink-3); white-space: normal; }
+.board tr.superseded td { opacity: .55; }
+.board .why, .detail .why { font-size: .76rem; color: var(--ink-3); max-width: 32ch; white-space: normal; }
+.board .chip + .sub2 { margin-top: 3px; }
+
+/* the quarantine banner — the one thing on this screen that is not negotiable */
+.quarantine { border: 1px solid var(--bad); border-left: 4px solid var(--bad); border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bad) 7%, var(--surface)); padding: 14px 16px; margin: 14px 0; }
+.quarantine h4 { margin: 0 0 6px; font-size: .95rem; color: var(--bad); letter-spacing: .01em; }
+.quarantine p { margin: 0 0 6px; font-size: .86rem; color: var(--ink-2); }
+
+/* window verdict block */
+.verdict { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 13px 15px; margin: 12px 0; font-size: .86rem; color: var(--ink-2); }
+.verdict.closed { border-left: 3px solid var(--bad); }
+.verdict.unknown, .verdict.undatable { border-left: 3px solid var(--warn); }
+.verdict['data-state'="in-window"], .verdict.in-window { border-left: 3px solid var(--ok); }
+.verdict .k { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+
+/* detail cards */
+.detail { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 16px 18px; margin: 18px 0 0; }
+.detail h3 { margin: 0 0 10px; font-size: 1rem; }
+.detail h4 { margin: 16px 0 6px; font-size: .9rem; }
+.detail dl { display: grid; grid-template-columns: 180px 1fr; gap: 4px 14px; margin: 0 0 10px; font-size: .86rem; }
+.detail dt { color: var(--ink-3); }
+.detail dd { margin: 0; color: var(--ink-2); }
+@media (max-width: 620px) { .detail dl { grid-template-columns: 1fr; } .detail dt { margin-top: 8px; } }
+
+.lineage { list-style: none; padding: 0; margin: 0; font-size: .84rem; }
+.lineage li { border-left: 2px solid var(--line-2); padding: 6px 0 6px 12px; margin: 0 0 4px; color: var(--ink-2); }
+.lineage li.live { border-left-color: var(--tool); }
+.lineage li .when { font-family: var(--mono); font-size: .72rem; color: var(--ink-3); }
+
+.companycard { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2);
+  padding: 13px 15px; margin: 0 0 10px; }
+.companycard .top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.companycard .top .name { font-weight: 700; }
+.companycard .top .code { font-family: var(--mono); font-size: .76rem; color: var(--ink-3); }
+.companycard p { margin: 6px 0 0; font-size: .84rem; color: var(--ink-2); }
+.companycard .src { font-size: .78rem; color: var(--ink-3); }
+.companycard .btnrow { margin-top: 10px; }
+.companycard .btnrow .btn { padding: 6px 11px; font-size: .82rem; }
+
+.doc { font-family: var(--mono); font-size: .76rem; white-space: pre; overflow-x: auto;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; margin: 12px 0; color: var(--ink); }
+
+.pickcell { width: 34px; }
+.pickcell input { width: auto; }
+
+@media print {
+  .tabs, .siteline, .btnrow, .flash { display: none; }
+}
+
+/* On a phone the data-file tag crowds the brand out of the top bar. The path is
+   still shown in full under Data & settings, which is where somebody looks for
+   it anyway. */
+@media (max-width: 640px) { #data-file { display: none; } }

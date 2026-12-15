@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Market Return &amp; Expiry Claim to Company · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Market Returns &amp; Claims <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">FMCG distribution · India and the Philippines</p>
+    <h1>Market returns, batch proof, and the claim to the company</h1>
+    <p class="lede">Returns pile up in loose cartons, nobody writes the batch down, and by the time the claim reaches the company the window has closed. Log each return at the outlet with its batch and printed date, see which ones can actually be proved, and keep counting the days until a credit note arrives.</p>
+    <div class="who">
+      <span class="pill">Distributors, sub-stockists, super-stockists</span>
+      <span class="pill reg">Expired stock never goes back on sale</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <div class="siteline">
+    <div class="field">
+      <label for="asof">As of <span class="hint">leave at today, or look ahead to see which windows will have closed</span></label>
+      <div class="inp"><input type="date" id="asof"></div>
+    </div>
+    <div class="field">
+      <label for="asof-reset">&nbsp;</label>
+      <button class="btn ghost" type="button" id="asof-reset">Back to today</button>
+    </div>
+  </div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="today" aria-pressed="true">Today</button>
+    <button type="button" data-tab="returns" aria-pressed="false">Return register</button>
+    <button type="button" data-tab="log" aria-pressed="false">Log a return</button>
+    <button type="button" data-tab="build" aria-pressed="false">Build a claim</button>
+    <button type="button" data-tab="claims" aria-pressed="false">Claims &amp; credit notes</button>
+    <button type="button" data-tab="companies" aria-pressed="false">Companies &amp; windows</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── today ───────── -->
+  <section class="card panel" id="panel-today">
+    <h2>What is at risk today</h2>
+    <div id="alerts"></div>
+    <div class="counts" id="money"></div>
+    <h3 class="sub">Open claim value by age</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="ageing">
+        <thead><tr><th>Open for</th><th class="num">Claims</th><th class="num">Still owed</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" id="empty-note" hidden></p>
+    <p class="hint">Every figure here is worked out by replaying the ledger. Nothing is stored as a running total, so a claim figure cannot drift away from the returns it is made of.</p>
+  </section>
+
+  <!-- ───────── return register ───────── -->
+  <section class="card panel" id="panel-returns" hidden>
+    <h2>Return register — worst first</h2>
+    <p class="hint">Unprovable returns lead, then closed claim windows, then companies with no window recorded, then rejections, then quarantined stock with no disposal, then what is simply waiting.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="board">
+        <thead>
+          <tr>
+            <th>Entry</th><th>Company / outlet</th><th>SKU / batch</th><th>Printed date</th>
+            <th>Where the stock is</th><th>Claim window</th><th>State</th><th class="num">Value</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="return-detail"></div>
+  </section>
+
+  <!-- ───────── log a return ───────── -->
+  <section class="card panel" id="panel-log" hidden>
+    <h2>Log a return at the outlet</h2>
+    <p class="hint">The batch code and the date printed on the pack are what the company's claims desk matches a claim against. A return without them is recorded, and reported as <strong>unprovable</strong> — it cannot go on a claim.</p>
+    <div class="row2">
+      <div class="field">
+        <label for="r-company">Principal company</label>
+        <select id="r-company"></select>
+      </div>
+      <div class="field">
+        <label for="r-returned">Collected from the outlet on <span class="hint">the day it actually came back</span></label>
+        <div class="inp"><input type="date" id="r-returned"></div>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="r-outlet">Outlet</label>
+        <input type="text" id="r-outlet" list="outlets" autocomplete="off">
+        <datalist id="outlets"></datalist>
+      </div>
+      <div class="field">
+        <label for="r-outlet-code">Outlet code <span class="hint">optional</span></label>
+        <input type="text" id="r-outlet-code" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="r-beat">Beat / route <span class="hint">optional</span></label>
+        <input type="text" id="r-beat" list="beats" autocomplete="off">
+        <datalist id="beats"></datalist>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="r-sku">SKU code</label>
+        <input type="text" id="r-sku" list="skus" autocomplete="off">
+        <datalist id="skus"></datalist>
+      </div>
+      <div class="field">
+        <label for="r-sku-name">SKU description <span class="hint">optional</span></label>
+        <input type="text" id="r-sku-name" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="r-batch">Batch / lot code <span class="hint">read it off the pack</span></label>
+        <input type="text" id="r-batch" autocomplete="off">
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="r-datekind">The date printed on the pack is</label>
+        <select id="r-datekind"></select>
+      </div>
+      <div class="field">
+        <label for="r-packdate">That date</label>
+        <div class="inp"><input type="date" id="r-packdate"></div>
+      </div>
+      <div class="field">
+        <label for="r-condition">Condition of the stock <span class="hint">decides whether it can ever be sold</span></label>
+        <select id="r-condition"></select>
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="r-reason">Why the outlet sent it back</label>
+        <select id="r-reason"></select>
+      </div>
+      <div class="field">
+        <label for="r-qty">Quantity</label>
+        <input type="number" id="r-qty" min="1" step="1" value="1">
+      </div>
+      <div class="field">
+        <label for="r-unit">Unit</label>
+        <input type="text" id="r-unit" value="pack" autocomplete="off">
+      </div>
+    </div>
+    <div class="row3">
+      <div class="field">
+        <label for="r-rate">Claim rate per unit <span class="hint">from your own purchase invoice</span></label>
+        <div class="inp has-pre"><span class="pre" id="r-rate-sym">₹</span><input type="text" id="r-rate" inputmode="decimal" placeholder="0.00"></div>
+      </div>
+      <div class="field">
+        <label for="r-tax">Tax rate on this SKU <span class="hint">from the same invoice — check current rules</span></label>
+        <div class="inp has-suf"><input type="text" id="r-tax" inputmode="decimal" placeholder="0"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="r-photo">Where the photograph is kept <span class="hint">a path or a note; never uploaded</span></label>
+        <input type="text" id="r-photo" autocomplete="off">
+      </div>
+    </div>
+    <div class="field">
+      <label for="r-note">Note <span class="hint">optional</span></label>
+      <input type="text" id="r-note" autocomplete="off">
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="r-save">Log this return</button>
+    </div>
+    <p class="note">This is an append-only register. Nothing here can be edited or deleted afterwards: a correction is a new entry that names the one it replaces and says why, and both stay readable. The recording time is set by this tool; the collection date above is yours.</p>
+  </section>
+
+  <!-- ───────── build a claim ───────── -->
+  <section class="card panel" id="panel-build" hidden>
+    <h2>Build a claim for one company</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="b-company">Company</label>
+        <select id="b-company"></select>
+      </div>
+      <div class="field">
+        <label for="b-lodged">Lodged with the company on</label>
+        <div class="inp"><input type="date" id="b-lodged"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label for="b-docno">Your own debit-note / claim number</label>
+      <input type="text" id="b-docno" autocomplete="off">
+    </div>
+    <div id="b-window"></div>
+    <h3 class="sub">Returns that can go on a claim</h3>
+    <div class="tablewrap">
+      <table class="breakdown" id="b-ready">
+        <thead><tr><th></th><th>Entry</th><th>Outlet / SKU</th><th>Batch</th><th>Claim window</th><th class="num">Value</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <h3 class="sub">Returns that cannot, and why</h3>
+    <div id="b-blocked"></div>
+    <div class="field">
+      <label for="b-note">Note on this claim <span class="hint">optional</span></label>
+      <input type="text" id="b-note" autocomplete="off">
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="b-lodge">Lodge this claim</button>
+    </div>
+  </section>
+
+  <!-- ───────── claims ───────── -->
+  <section class="card panel" id="panel-claims" hidden>
+    <h2>Claims and the credit notes against them</h2>
+    <p class="hint">Four states, not two. A claim with nothing back is <em>open</em> — not settled and not refused — and it keeps counting days until a credit note or a refusal actually arrives.</p>
+    <div class="tablewrap">
+      <table class="breakdown" id="claims">
+        <thead>
+          <tr><th>Claim</th><th>Company</th><th>Lodged</th><th class="num">Claimed</th><th class="num">Credited</th><th class="num">Refused</th><th class="num">Still open</th><th class="num">Days</th><th>State</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div id="claim-detail"></div>
+  </section>
+
+  <!-- ───────── companies ───────── -->
+  <section class="card panel" id="panel-companies" hidden>
+    <h2>Principal companies and their claim windows</h2>
+    <p class="note"><strong>This tool ships no claim window.</strong> How long a company gives you to send stock back and claim for it is a term of your distributor agreement or its returns circular — it is not fixed by any law, it differs between companies, and it changes. Read it off the company's own document, record which document, and tick that you read it there. Until you do, this tool will not say whether a return is in time and will not let you lodge a claim it cannot date.</p>
+    <div id="company-list"></div>
+    <h3 class="sub">Add or change a company</h3>
+    <div class="row3">
+      <div class="field">
+        <label for="c-code">Short code <span class="hint">one word; goes on every return</span></label>
+        <input type="text" id="c-code" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="c-name">Company name</label>
+        <input type="text" id="c-name" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="c-taxid">Their GSTIN / TIN <span class="hint">optional</span></label>
+        <input type="text" id="c-taxid" autocomplete="off">
+      </div>
+    </div>
+    <div class="field">
+      <label for="c-desk">Claims desk contact, in your own words <span class="hint">optional</span></label>
+      <input type="text" id="c-desk" autocomplete="off">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="c-basis">The claim window runs</label>
+        <select id="c-basis"></select>
+      </div>
+      <div class="field">
+        <label for="c-days">Days</label>
+        <input type="number" id="c-days" min="0" step="1" value="0">
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="c-source">Where you read it <span class="hint">circular number, agreement clause, claims-desk email</span></label>
+        <input type="text" id="c-source" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="c-from">In force from <span class="hint">optional</span></label>
+        <div class="inp"><input type="date" id="c-from"></div>
+      </div>
+    </div>
+    <div class="field check">
+      <label><input type="checkbox" id="c-confirmed"> I have read this window in the company's own policy document, not from memory</label>
+    </div>
+    <div class="field">
+      <label for="c-notes">Notes <span class="hint">optional</span></label>
+      <input type="text" id="c-notes" autocomplete="off">
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="c-save">Save this company</button>
+      <button class="btn ghost" type="button" id="c-clear">Clear the form</button>
+    </div>
+  </section>
+
+  <!-- ───────── data ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Your business</h2>
+    <div class="row3">
+      <div class="field">
+        <label for="s-name">Business name</label>
+        <input type="text" id="s-name" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="s-taxid">Your GSTIN / TIN</label>
+        <input type="text" id="s-taxid" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="s-currency">Currency</label>
+        <select id="s-currency">
+          <option value="INR">INR — rupees and paise</option>
+          <option value="PHP">PHP — pesos and centavos</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for="s-address">Address printed on your documents</label>
+      <input type="text" id="s-address" autocomplete="off">
+    </div>
+
+    <h3 class="sub">Credit-note time limit — check current rules</h3>
+    <p class="note">India: credit notes and debit notes are governed by <strong>section 34 of the Central Goods and Services Tax Act, 2017</strong>. There is a statutory outer limit on when a credit note may still carry a tax adjustment, it is tied to a return-filing date, and it has been amended. <strong>This tool states no figure for it</strong>, because a stale one would be worse than none. Look it up or ask your accountant, enter it here, and it will be printed on your documents as your figure.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="s-cn-days">Days</label>
+        <input type="number" id="s-cn-days" min="0" step="1" value="0">
+      </div>
+      <div class="field">
+        <label for="s-cn-source">Where you read it</label>
+        <input type="text" id="s-cn-source" autocomplete="off">
+      </div>
+      <div class="field check">
+        <label><input type="checkbox" id="s-cn-confirmed"> Confirmed against the current rules</label>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="s-save">Save settings</button>
+    </div>
+
+    <h3 class="sub">Take it out</h3>
+    <div class="btnrow">
+      <a class="btn ghost" id="x-returns" href="/api/returns.csv">Return register (CSV)</a>
+      <a class="btn ghost" id="x-claims" href="/api/claims.csv">Claim register (CSV)</a>
+      <a class="btn ghost" href="/api/ledger.csv">The whole ledger (CSV)</a>
+    </div>
+    <p class="hint">The ledger export is the one that is evidence: every entry in the order it was recorded, superseded entries included and marked. No export carries a photograph or anything that identifies one.</p>
+
+    <h3 class="sub">Start from a worked example</h3>
+    <p class="hint">Loads a small fictional distributor into an empty register — every name, code, circular and figure in it is made up — so you can see what each screen is for. It shows the five things that cost real money: a return with no batch, a return past the window, a company with no window recorded, a claim credited in part, and a quarantine that a correction cannot lift.</p>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="load-example">Load the worked example</button>
+    </div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint" id="data-file-note"></p>
+    <p class="note" id="layout-note"></p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your register stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

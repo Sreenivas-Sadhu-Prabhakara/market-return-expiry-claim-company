@@ -1,0 +1,4 @@
+# the local data file this tool writes — somebody's outlets, batches and claim values
+*-data.json
+market-return-expiry-claim-company
+.tmp/
