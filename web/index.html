@@ -65,7 +65,7 @@
     <div id="alerts"></div>
     <div class="counts" id="money"></div>
     <h3 class="sub">Open claim value by age</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="ageing">
         <thead><tr><th>Open for</th><th class="num">Claims</th><th class="num">Still owed</th></tr></thead>
         <tbody></tbody>
@@ -79,7 +79,7 @@
   <section class="card panel" id="panel-returns" hidden>
     <h2>Return register — worst first</h2>
     <p class="hint">Unprovable returns lead, then closed claim windows, then companies with no window recorded, then rejections, then quarantined stock with no disposal, then what is simply waiting.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown board" id="board">
         <thead>
           <tr>
@@ -209,7 +209,7 @@
     </div>
     <div id="b-window"></div>
     <h3 class="sub">Returns that can go on a claim</h3>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="b-ready">
         <thead><tr><th></th><th>Entry</th><th>Outlet / SKU</th><th>Batch</th><th>Claim window</th><th class="num">Value</th></tr></thead>
         <tbody></tbody>
@@ -230,7 +230,7 @@
   <section class="card panel" id="panel-claims" hidden>
     <h2>Claims and the credit notes against them</h2>
     <p class="hint">Four states, not two. A claim with nothing back is <em>open</em> — not settled and not refused — and it keeps counting days until a credit note or a refusal actually arrives.</p>
-    <div class="tablewrap">
+    <div tabindex="0" class="tablewrap">
       <table class="breakdown" id="claims">
         <thead>
           <tr><th>Claim</th><th>Company</th><th>Lodged</th><th class="num">Claimed</th><th class="num">Credited</th><th class="num">Refused</th><th class="num">Still open</th><th class="num">Days</th><th>State</th><th></th></tr>
@@ -371,5 +371,6 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/ui.js"></script>
 </body>
 </html>

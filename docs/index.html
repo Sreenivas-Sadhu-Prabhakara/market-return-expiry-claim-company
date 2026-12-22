@@ -59,7 +59,7 @@
 
     <h3>Four states, not two</h3>
     <p>The whole complaint behind this tool is value quietly written off, and that happens in the gap between <em>we sent a claim</em> and <em>we were paid</em>. So the register keeps four states and will not collapse them:</p>
-    <pre>logged                a return is on the register, on no claim yet
+    <pre tabindex="0">logged                a return is on the register, on no claim yet
 claimed               a claim is with the company, nothing back yet
 credit-note received  the company issued a credit note, in full or in part
 rejected              the company refused the whole claim, with its reason</pre>
@@ -77,7 +77,7 @@ rejected              the company refused the whole claim, with its reason</pre>
 
     <h2>Worked example</h2>
     <p><strong>Data &amp; settings → Load the worked example</strong> loads a small fictional distributor with two invented principals. Every name, code, circular and figure in it is made up and the source field says so. It shows the five situations that cost real money, including this one:</p>
-    <pre>R-0006  6 bottles, batch B2501, expiry 90 days away, logged DAMAGED
+    <pre tabindex="0">R-0006  6 bottles, batch B2501, expiry 90 days away, logged DAMAGED
         → quarantined
 
 R-0007  a correction of R-0006: "re-inspected on the dock, outer cartons
@@ -89,7 +89,7 @@ R-0007  a correction of R-0006: "re-inspected on the dock, outer cartons
          correction replaced; a correction cannot return quarantined
          stock to saleable)"</pre>
     <p>And this one, on a claim credited in part:</p>
-    <pre>C-0001   DN/EX/014   Demo Foods Ltd (fictional)   lodged 12 days ago
+    <pre tabindex="0">C-0001   DN/EX/014   Demo Foods Ltd (fictional)   lodged 12 days ago
   R-0001  24 × DF-BISC-200  batch B2451  in-window, 62 days to spare    708.00
   R-0003  12 × DF-SAUCE-500 batch B2390  WINDOW CLOSED, 98 days late  1,276.80
                                                    total claimed      1,984.80
@@ -118,7 +118,7 @@ refuses it in writing.</pre>
 
     <h2>Install &amp; run</h2>
     <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
-    <pre># build it once, then run the binary anywhere
+    <pre tabindex="0"># build it once, then run the binary anywhere
 go build -o market-return-expiry-claim-company .
 ./market-return-expiry-claim-company
 
@@ -134,7 +134,7 @@ go vet ./...
 go test ./...</pre>
     <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
     <p>Start under <strong>Companies &amp; windows</strong>: add your principal and record its claim window from its own returns circular. Nothing can be logged until a company exists, and no claim can be lodged until its window is confirmed. That is on purpose.</p>
-    <pre># the source
+    <pre tabindex="0"># the source
 https://github.com/Sreenivas-Sadhu-Prabhakara/market-return-expiry-claim-company</pre>
 
     <h2>Features</h2>
@@ -179,7 +179,7 @@ https://github.com/Sreenivas-Sadhu-Prabhakara/market-return-expiry-claim-company
 
     <h2>Three companion tools, and where this one stops</h2>
     <p>This tool is only about <strong>market returns and the expiry claim to the company</strong>. Three neighbouring jobs have their own tools, and it deliberately does not reimplement any of them:</p>
-    <pre>FIFO/FEFO Batch &amp; Expiry Inventory — your godown stock, by batch, picked FEFO
+    <pre tabindex="0">FIFO/FEFO Batch &amp; Expiry Inventory — your godown stock, by batch, picked FEFO
   https://sreenivas-sadhu-prabhakara.github.io/fifo-fefo-batch-expiry-inventory/
 
 Batch Traceability &amp; Mock-Recall Register — one step back, one step forward
