@@ -2,6 +2,14 @@ package returns
 
 import "fmt"
 
+// exampleTaxBp is the GST rate the worked example uses for its packaged foods
+// (biscuits, noodles, sauce, fruit juice): 5% from 22 September 2025 under
+// Notification 9/2025-Central Tax (Rate). Every example date is relative to
+// today, so all its stock was invoiced after that day. A real return takes the
+// rate printed on the original purchase invoice, so stock invoiced before 22
+// September 2025 keeps its 12% or 18%. The tool itself ships no rate.
+const exampleTaxBp = 500
+
 // example.go builds a small worked example so that an operator opening the tool
 // for the first time can see what every screen is for before typing anything of
 // their own.
@@ -71,7 +79,7 @@ func (r *Register) LoadExample() error {
 		SKU: "DF-BISC-200", SKUName: "Demo cream biscuit 200g", Batch: "B2451",
 		DateKind: DateExpiry, PackDate: t.AddDays(-40), ReturnedOn: t.AddDays(-20),
 		Reason: ReasonExpired, Condition: CondExpired,
-		Qty: 24, Unit: "pack", RateMinor: 2500, TaxRateBp: 1800,
+		Qty: 24, Unit: "pack", RateMinor: 2500, TaxRateBp: exampleTaxBp,
 		PhotoRef: "photos/returns/2451-out114.jpg on this machine",
 	}, "Expired at the outlet, batch and date read off the pack: provable and inside the window.")
 	if err != nil {
@@ -83,7 +91,7 @@ func (r *Register) LoadExample() error {
 		SKU: "DF-NOOD-70", SKUName: "Demo noodles 70g", Batch: "",
 		DateKind: DateExpiry, PackDate: t.AddDays(-10), ReturnedOn: t.AddDays(-5),
 		Reason: ReasonExpired, Condition: CondExpired,
-		Qty: 60, Unit: "pack", RateMinor: 1200, TaxRateBp: 1800,
+		Qty: 60, Unit: "pack", RateMinor: 1200, TaxRateBp: exampleTaxBp,
 	}, "The batch code was never written down. This is the entry the whole tool exists to shout about."); err != nil {
 		return err
 	}
@@ -93,7 +101,7 @@ func (r *Register) LoadExample() error {
 		SKU: "DF-SAUCE-500", SKUName: "Demo tomato sauce 500g", Batch: "B2390",
 		DateKind: DateExpiry, PackDate: t.AddDays(-200), ReturnedOn: t.AddDays(-150),
 		Reason: ReasonExpired, Condition: CondExpired,
-		Qty: 12, Unit: "bottle", RateMinor: 9500, TaxRateBp: 1200,
+		Qty: 12, Unit: "bottle", RateMinor: 9500, TaxRateBp: exampleTaxBp,
 		PhotoRef: "photos/returns/2390-out087.jpg on this machine",
 	}, "Sat in the godown for five months. The window closed while it sat there.")
 	if err != nil {
@@ -105,7 +113,7 @@ func (r *Register) LoadExample() error {
 		SKU: "DF-BISC-200", SKUName: "Demo cream biscuit 200g", Batch: "B2502",
 		DateKind: DateBestBefore, PackDate: t.AddDays(25), ReturnedOn: t.AddDays(-3),
 		Reason: ReasonNearExpiry, Condition: CondNearExpiry,
-		Qty: 36, Unit: "pack", RateMinor: 2500, TaxRateBp: 1800,
+		Qty: 36, Unit: "pack", RateMinor: 2500, TaxRateBp: exampleTaxBp,
 		PhotoRef: "photos/returns/2502-out114.jpg on this machine",
 	}, "Still in date. Held for a decision — mark it down, or claim it.")
 	if err != nil {
@@ -117,7 +125,7 @@ func (r *Register) LoadExample() error {
 		SKU: "DB-JUICE-1L", SKUName: "Demo mixed fruit juice 1L", Batch: "J1180",
 		DateKind: DateExpiry, PackDate: t.AddDays(60), ReturnedOn: t.AddDays(-2),
 		Reason: ReasonRangeChange, Condition: CondSaleable,
-		Qty: 48, Unit: "carton", RateMinor: 6000, TaxRateBp: 1200,
+		Qty: 48, Unit: "carton", RateMinor: 6000, TaxRateBp: exampleTaxBp,
 	}, "In date and undamaged, so it can go back into stock. But nobody knows this company's claim window."); err != nil {
 		return err
 	}
@@ -127,7 +135,7 @@ func (r *Register) LoadExample() error {
 		SKU: "DF-SAUCE-500", SKUName: "Demo tomato sauce 500g", Batch: "B2501",
 		DateKind: DateExpiry, PackDate: t.AddDays(90), ReturnedOn: t.AddDays(-8),
 		Reason: ReasonDamaged, Condition: CondDamaged,
-		Qty: 6, Unit: "bottle", RateMinor: 9500, TaxRateBp: 1200,
+		Qty: 6, Unit: "bottle", RateMinor: 9500, TaxRateBp: exampleTaxBp,
 		PhotoRef: "photos/returns/2501-damage.jpg on this machine",
 	}, "Damaged in transit. In date, but damaged food is not saleable food.")
 	if err != nil {
@@ -151,7 +159,7 @@ func (r *Register) LoadExample() error {
 
 	if _, err := r.Append(Entry{Kind: KindSettlement, Settlement: &SettlementBody{
 		ClaimID: c1.ID, Outcome: OutcomeCreditNote, CNNumber: "DF/CN/EX/8891",
-		CNDate: t.AddDays(-4), TaxCredit: true, TaxableMinor: 60000, TaxMinor: 10800,
+		CNDate: t.AddDays(-4), TaxCredit: true, TaxableMinor: 60000, TaxMinor: 3000,
 	}, Note: "The company credited the in-window line and said nothing at all about the other one."}); err != nil {
 		return err
 	}
@@ -172,7 +180,7 @@ func (r *Register) LoadExample() error {
 	}
 
 	if _, err := r.Append(Entry{Kind: KindSettlement, Settlement: &SettlementBody{
-		ClaimID: c3.ID, Outcome: OutcomeRejected, RejectedMinor: 106200,
+		ClaimID: c3.ID, Outcome: OutcomeRejected, RejectedMinor: 94500,
 	}, Reason: "Refused in full: the company's claims desk says near-expiry stock is not accepted on a market return (fictional reason for the worked example)."}); err != nil {
 		return err
 	}

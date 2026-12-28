@@ -123,3 +123,30 @@ func TestTheWorkedExampleSurvivesAReplay(t *testing.T) {
 		t.Error("a replay gave different at-risk figures")
 	}
 }
+
+// TestTheWorkedExampleUsesTodaysPackagedFoodRate pins the figures the docs page
+// prints: the example's foods are 5% GST from 22 September 2025, and its stock
+// is all dated after that day.
+func TestTheWorkedExampleUsesTodaysPackagedFoodRate(t *testing.T) {
+	r := New()
+	if err := r.LoadExample(); err != nil {
+		t.Fatal(err)
+	}
+	for _, row := range r.Board(Today()) {
+		if row.Value.TaxRateBp != 500 {
+			t.Errorf("%s is taxed at %d bp in the example, want 500", row.ID, row.Value.TaxRateBp)
+		}
+	}
+	var found bool
+	for _, view := range r.ClaimBoard(Today()) {
+		if view.State == StateCreditNote && view.OpenMinor > 0 {
+			found = true
+			if view.ClaimedTotalMinor != 182700 || view.OpenMinor != 119700 {
+				t.Errorf("part-credited claim: claimed %d open %d, want 182700 and 119700 as the docs page prints", view.ClaimedTotalMinor, view.OpenMinor)
+			}
+		}
+	}
+	if !found {
+		t.Fatal("no part-credited claim in the example")
+	}
+}
